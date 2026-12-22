@@ -449,7 +449,7 @@ details.dp-sec[open] > summary.dp-sec-t::after{content:'▴ 點擊收合'}
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
   </button>
   <div class="h-logo"><div class="h-dot"></div>筆電資料庫</div>
-  <div class="h-sub">Dell · HP · Lenovo &nbsp;|&nbsp; <span id="hTotal">—</span> 筆</div>
+  <div class="h-sub">Dell · HP · Lenovo &nbsp;|&nbsp; <span id="hTotal">—</span> 筆 &nbsp;·&nbsp; 最後更新 <span id="hUpdated">—</span></div>
   <div class="h-actions">
     <button class="hbtn" id="shareBtn" onclick="shareLink()">🔗 <span class="hbtn-text">分享連結</span></button>
     <button class="hbtn" onclick="exportCSV()">⬇ <span class="hbtn-text">匯出 CSV</span></button>
@@ -1143,6 +1143,8 @@ fetch('data.json')
   .then(function(d){
     ALL=d;
     document.getElementById('hTotal').textContent=ALL.length;
+    var dates=ALL.map(function(x){return x.last_verified;}).filter(Boolean).sort();
+    document.getElementById('hUpdated').textContent=dates.length?dates[dates.length-1]:'—';
     document.getElementById('ls').style.display='none';
     initUI(); apply();
   })
